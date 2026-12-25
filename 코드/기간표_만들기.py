@@ -13,6 +13,7 @@
 """
 import glob
 import os
+import re
 import sys
 from collections import OrderedDict
 
@@ -132,8 +133,12 @@ def main():
         시계열형 = len(첫줄들) > 8 and str(첫줄들[8][0]).strip() == "코드"
         시트 = CalamineWorkbook.from_path(경로).get_sheet_by_index(0)
         조각.append(시계열형_요약(경로, 시트) if 시계열형 else 표형_요약(경로, 시트))
+    글 = "\n".join(조각)
+    # GitHub 마크다운은 ~ 두 개 사이를 취소선으로 바꾸므로 \~ 로 적는다 (인라인 코드 안은 그대로)
+    글 = "".join(c if c.startswith("`") else c.replace("~", "\\~")
+                for c in re.split(r"(`[^`]*`)", 글))
     with open(출력, "w", encoding="utf-8") as f:
-        f.write("\n".join(조각))
+        f.write(글)
     print("완료:", 출력)
 
 
