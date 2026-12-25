@@ -1,0 +1,24 @@
+# 데이터 원본은 라이선스 때문에 절대 올리지 않음
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.parquet
+*.zip
+*.feather
+*.pkl
+*.h5
+*.db
+*.duckdb
+
+# 엑셀 임시파일
+~$*
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+
+# 비밀 정보
+.env
+*.key
